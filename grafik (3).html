@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafik Fungsi Interaktif — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .slider-row { margin-bottom: 18px; }
+    .slider-row label { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.85rem; margin-bottom:6px; }
+    .slider-row input[type=range] { width:100%; accent-color:#2e9c94; }
+    .fn-display { font-family:'JetBrains Mono',monospace; font-size:1.3rem; text-align:center; background:var(--paper-dim); border-radius:12px; padding:14px; margin-bottom:18px; }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">06 / Grafik Fungsi</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">📈 Lab Grafik</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Grafik Fungsi Interaktif</h1>
+      <p>Geser slider a dan b untuk melihat bagaimana grafik f(x) = ax + b berubah secara langsung.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="diagram-wrap">
+        <div class="diagram-svg-box">
+          <svg id="graphSvg" viewBox="0 0 400 400" width="400" height="400"></svg>
+        </div>
+
+        <div class="diagram-controls" style="min-width:280px;">
+          <div class="fn-display">f(x) = <span id="aLabel">1</span>x + <span id="bLabel">0</span></div>
+
+          <div class="slider-row">
+            <label>Nilai a (kemiringan) <span id="aVal">1</span></label>
+            <input type="range" id="aSlider" min="-5" max="5" step="1" value="1">
+          </div>
+          <div class="slider-row">
+            <label>Nilai b (potong sumbu-y) <span id="bVal">0</span></label>
+            <input type="range" id="bSlider" min="-5" max="5" step="1" value="0">
+          </div>
+
+          <table class="rf-table" id="valueTable">
+            <thead><tr><th>x</th><th>f(x)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+
+          <button class="btn btn-primary" id="graphDoneBtn" type="button" style="width:100%;">✓ Selesai Eksplorasi</button>
+        </div>
+      </div>
+
+      <div class="callout amber" style="margin-top:20px;">
+        🔍 Perhatikan: kalau <strong>a</strong> makin besar, garis makin curam. Kalau <strong>a</strong> negatif, garis miring ke arah sebaliknya. Nilai <strong>b</strong> menggeser garis naik-turun (titik potong sumbu-y).
+      </div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="animasi.html" class="prev-button">← Animasi</a>
+    <a href="video.html" class="next-button">Lanjut ke Video →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const svg = document.getElementById('graphSvg');
+    const SCALE = 24, ORIGIN = 200, RANGE = 7;
+
+    function toSvgX(x) { return ORIGIN + x * SCALE; }
+    function toSvgY(y) { return ORIGIN - y * SCALE; }
+
+    function drawGrid() {
+      let html = '';
+      for (let i = -RANGE; i <= RANGE; i++) {
+        html += `<line x1="${toSvgX(i)}" y1="0" x2="${toSvgX(i)}" y2="400" stroke="#eee" stroke-width="1"/>`;
+        html += `<line x1="0" y1="${toSvgY(i)}" x2="400" y2="${toSvgY(i)}" stroke="#eee" stroke-width="1"/>`;
+      }
+      html += `<line x1="0" y1="${ORIGIN}" x2="400" y2="${ORIGIN}" stroke="#999" stroke-width="1.5"/>`;
+      html += `<line x1="${ORIGIN}" y1="0" x2="${ORIGIN}" y2="400" stroke="#999" stroke-width="1.5"/>`;
+      html += `<text x="392" y="${ORIGIN-6}" font-size="10" fill="#999">x</text>`;
+      html += `<text x="${ORIGIN+6}" y="12" font-size="10" fill="#999">y</text>`;
+      return html;
+    }
+
+    function redraw() {
+      const a = parseInt(document.getElementById('aSlider').value);
+      const b = parseInt(document.getElementById('bSlider').value);
+      document.getElementById('aVal').textContent = a;
+      document.getElementById('bVal').textContent = b;
+      document.getElementById('aLabel').textContent = a;
+      document.getElementById('bLabel').textContent = b;
+
+      const x1 = -RANGE, x2 = RANGE;
+      const y1 = a * x1 + b, y2 = a * x2 + b;
+
+      let pointsHtml = '';
+      let tbody = '';
+      for (let x = -3; x <= 3; x++) {
+        const y = a * x + b;
+        pointsHtml += `<circle cx="${toSvgX(x)}" cy="${toSvgY(y)}" r="4" fill="#8b7bff"/>`;
+        tbody += `<tr><td>${x}</td><td>${y}</td></tr>`;
+      }
+      document.querySelector('#valueTable tbody').innerHTML = tbody;
+
+      svg.innerHTML = drawGrid() +
+        `<line x1="${toSvgX(x1)}" y1="${toSvgY(y1)}" x2="${toSvgX(x2)}" y2="${toSvgY(y2)}" stroke="#2e9c94" stroke-width="3" stroke-linecap="round"/>` +
+        pointsHtml;
+    }
+
+    document.getElementById('aSlider').addEventListener('input', redraw);
+    document.getElementById('bSlider').addEventListener('input', redraw);
+    document.getElementById('graphDoneBtn').addEventListener('click', () => {
+      rfMarkDone('grafik');
+      rfToast('Grafik tersimpan ✨');
+    });
+
+    redraw();
+  </script>
+</body>
+</html>

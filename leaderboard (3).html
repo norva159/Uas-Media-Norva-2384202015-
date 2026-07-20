@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">Leaderboard</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">🏆 Papan peringkat</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Leaderboard Kelas</h1>
+      <p>Kumpulkan poin dari setiap aktivitas belajar untuk naik peringkat. Semangat, kejar posisi puncak!</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="callout amber">
+        ℹ️ Data di bawah ini adalah contoh papan peringkat kelas untuk simulasi. Posisimu dihitung dari poin yang tersimpan di perangkatmu. Untuk peringkat kelas yang benar-benar tersinkron antar siswa, guru dapat menghubungkan bagian ini ke database (misalnya Firebase).
+      </div>
+      <div id="lbList"></div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="refleksi.html" class="prev-button">← Refleksi Diri</a>
+    <a href="progress.html" class="next-button">Lihat Progress Belajar →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const DEMO = [
+      { nama: "Naila Rahma", points: 145, badge: "Master Fungsi" },
+      { nama: "Raka Pratama", points: 128, badge: "Ahli Pemetaan" },
+      { nama: "Zahra Aulia", points: 110, badge: "Ahli Pemetaan" },
+      { nama: "Fajar Nugroho", points: 92, badge: "Pemecah Kode Fungsi" },
+      { nama: "Kirana Putri", points: 74, badge: "Penjelajah Relasi" },
+      { nama: "Dimas Aditya", points: 55, badge: "Penjelajah Relasi" },
+      { nama: "Salsa Amelia", points: 30, badge: "Pemula" },
+    ];
+
+    const state = rfLoadState();
+    const { badge } = rfComputeLevel(state);
+    const me = { nama: state.nama + " (kamu)", points: state.points, badge, isMe: true };
+
+    const all = [...DEMO, me].sort((a,b) => b.points - a.points);
+
+    document.getElementById('lbList').innerHTML = all.map((p, i) => `
+      <div class="lb-row ${p.isMe ? 'me' : ''}">
+        <span class="lb-rank">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</span>
+        <span>${p.nama}<br><span class="lb-badge">${p.badge}</span></span>
+        <span class="lb-score">${p.points} pts</span>
+        <span></span>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

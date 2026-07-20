@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Pembelajaran — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">07 / Video Pembelajaran</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">🎥 Tonton &amp; simak</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Video Pembelajaran</h1>
+      <p>Rangkuman materi Relasi dan Fungsi kelas 8 Kurikulum Merdeka dalam bentuk video, cocok buat yang lebih suka belajar sambil dengar penjelasan.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/5zD5ppiCjHE" title="Rangkuman Materi Matematika Kelas 8 Bab 4: Relasi dan Fungsi" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="callout" style="margin-top:18px;">
+        📝 Sambil menonton, coba catat: (1) definisi relasi, (2) syarat suatu fungsi, (3) contoh domain-kodomain-range yang disebutkan di video.
+      </div>
+      <button class="btn btn-primary" id="videoDoneBtn" type="button">✓ Sudah Menonton</button>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="grafik.html" class="prev-button">← Grafik Fungsi</a>
+    <a href="latihan.html" class="next-button">Lanjut ke Latihan Soal →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('videoDoneBtn').addEventListener('click', () => {
+      rfMarkDone('video');
+      rfToast('Progres video tersimpan ✨');
+    });
+  </script>
+</body>
+</html>

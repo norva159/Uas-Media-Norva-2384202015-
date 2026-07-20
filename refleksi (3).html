@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refleksi Diri — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">09 / Refleksi Diri</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">💭 Sejenak merenung</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Refleksi Diri</h1>
+      <p>Nilai sejauh mana kamu memahami materi hari ini. Jawaban jujur membantu kamu (dan gurumu) tahu bagian mana yang perlu diulang.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <h2 class="mt-0">Seberapa paham kamu?</h2>
+      <p class="muted">1 = Belum paham sama sekali · 5 = Sudah sangat paham</p>
+
+      <div id="likertList"></div>
+
+      <h2 style="margin-top:30px;">Catatan Reflektif</h2>
+      <p class="muted">Ceritakan bagian mana yang paling menantang, dan strategi apa yang akan kamu coba selanjutnya.</p>
+      <textarea class="rf-textarea" id="reflectionNote" placeholder="Tulis refleksimu di sini..."></textarea>
+
+      <button class="btn btn-primary" id="saveReflection" style="margin-top:18px;">✓ Simpan Refleksi</button>
+      <div id="reflectionSaved" class="callout" style="display:none;margin-top:16px;"></div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="latihan.html" class="prev-button">← Latihan Soal</a>
+    <a href="leaderboard.html" class="next-button">Lihat Leaderboard →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const ITEMS = [
+      { key: 'relasi', label: 'Memahami pengertian relasi' },
+      { key: 'fungsi', label: 'Membedakan fungsi dan bukan fungsi' },
+      { key: 'domain', label: 'Memahami domain, kodomain, range' },
+      { key: 'notasi', label: 'Menghitung nilai fungsi f(x)' },
+      { key: 'grafik', label: 'Membaca dan membuat grafik fungsi' },
+    ];
+
+    const state = rfLoadState();
+    const savedAnswers = state.refleksi.answers || {};
+
+    document.getElementById('likertList').innerHTML = ITEMS.map(item => `
+      <div class="likert-row">
+        <span>${item.label}</span>
+        <div class="likert-options">
+          ${[1,2,3,4,5].map(v => `
+            <input type="radio" name="${item.key}" id="${item.key}-${v}" value="${v}" ${savedAnswers[item.key]==v?'checked':''}>
+            <label for="${item.key}-${v}">${v}</label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('reflectionNote').value = state.refleksi.note || '';
+
+    document.getElementById('saveReflection').addEventListener('click', () => {
+      const answers = {};
+      let allAnswered = true;
+      ITEMS.forEach(item => {
+        const checked = document.querySelector(`input[name="${item.key}"]:checked`);
+        if (checked) answers[item.key] = checked.value;
+        else allAnswered = false;
+      });
+
+      const s = rfLoadState();
+      s.refleksi.answers = answers;
+      s.refleksi.note = document.getElementById('reflectionNote').value;
+      if (!s.sections.refleksi) { s.sections.refleksi = true; s.points += 10; }
+      s.refleksi.done = true;
+      rfSaveState(s);
+
+      const box = document.getElementById('reflectionSaved');
+      box.style.display = 'block';
+      box.textContent = allAnswered
+        ? "✅ Refleksi tersimpan. Terima kasih sudah jujur menilai dirimu sendiri!"
+        : "✅ Refleksi tersimpan. Coba isi semua poin skala di atas biar lebih lengkap ya.";
+      rfToast('Refleksi tersimpan ✨');
+    });
+  </script>
+</body>
+</html>

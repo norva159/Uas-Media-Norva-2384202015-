@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">Profil</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">👤 Kartu pelajarmu</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)" id="profilNama">Profil Siswa</h1>
+      <p>Lihat pencapaian dan badge yang sudah kamu kumpulkan selama belajar Relasi &amp; Fungsi.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="def-card center"><h4>Level</h4><p style="font-family:'Fredoka';font-size:2rem;color:var(--portal-dark);margin:0;" id="profLevel">1</p></div>
+        <div class="def-card center"><h4>Total Poin</h4><p style="font-family:'Fredoka';font-size:2rem;color:var(--amber);margin:0;" id="profPoints">0</p></div>
+        <div class="def-card center"><h4>Skor Latihan</h4><p style="font-family:'Fredoka';font-size:2rem;color:var(--pink);margin:0;" id="profScore">-</p></div>
+      </div>
+      <button class="btn btn-secondary" id="editNameBtn" type="button">✎ Ubah Nama</button>
+    </section>
+
+    <section class="section-block">
+      <h2 class="mt-0">Koleksi Badge</h2>
+      <p class="muted">Selesaikan lebih banyak bagian untuk membuka badge berikutnya.</p>
+      <div class="achv-grid" id="badgeGrid"></div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="mt-0">Riwayat Refleksi</h2>
+      <div id="reflectionSummary" class="callout">Belum ada refleksi.</div>
+    </section>
+
+    <section class="section-block creator-card">
+      <h2 class="mt-0">Tentang Pembuat</h2>
+      <div class="creator-inner">
+        <div class="creator-avatar">NK</div>
+        <div>
+          <p class="creator-name">Norva Khoirunisya</p>
+          <p class="muted" style="margin:2px 0 10px;">NPM 2384202015</p>
+          <p style="margin:0;">Mahasiswa Pendidikan Matematika Semester 6<br>Universitas Muhammadiyah Kotabumi (UMKO)</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:0.85rem;">
+        RelFun Interactive dikembangkan sebagai media pembelajaran interaktif untuk mendukung
+        pembelajaran matematika materi Relasi dan Fungsi kelas 8 SMP berbasis Kurikulum Merdeka.
+      </p>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="progress.html" class="prev-button">← Progress Belajar</a>
+    <a href="index.html" class="next-button">Kembali ke Menu Utama</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh Norva Khoirunisya · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const state = rfLoadState();
+    const { level, badge, pct } = rfComputeLevel(state);
+
+    document.getElementById('profilNama').textContent = state.nama;
+    document.getElementById('profLevel').textContent = level;
+    document.getElementById('profPoints').textContent = state.points;
+    document.getElementById('profScore').textContent = state.latihan.done ? state.latihan.score : '-';
+
+    document.getElementById('badgeGrid').innerHTML = RF_BADGES.map((b, i) => {
+      const unlocked = level >= (i + 1);
+      const icons = ['🌱','🧭','🧩','🏅','👑'];
+      return `<div class="achv ${unlocked ? '' : 'locked'}">
+        <div class="ico">${icons[i]}</div>
+        <div style="font-weight:600;font-size:0.85rem;">${b}</div>
+      </div>`;
+    }).join('');
+
+    if (state.refleksi.done) {
+      const items = { relasi:'Pengertian relasi', fungsi:'Fungsi vs bukan fungsi', domain:'Domain/Kodomain/Range', notasi:'Nilai fungsi f(x)', grafik:'Grafik fungsi' };
+      const lines = Object.entries(state.refleksi.answers || {}).map(([k,v]) => `${items[k] || k}: ${v}/5`).join(' · ');
+      document.getElementById('reflectionSummary').innerHTML =
+        `<strong>Skala pemahaman:</strong> ${lines || '-'}<br>` +
+        (state.refleksi.note ? `<strong>Catatan:</strong> ${state.refleksi.note}` : '');
+    }
+  </script>
+</body>
+</html>

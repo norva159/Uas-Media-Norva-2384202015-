@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pembelajaran — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">03 / Materi</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">📚 Inti materi</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Relasi dan Fungsi</h1>
+      <p>Baca tiap bagian pelan-pelan, banyak contoh dari kehidupan sehari-hari biar makin nempel di kepala.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- 1. Relasi -->
+    <section class="section-block">
+      <h2><span class="num">Bagian 1</span>Apa itu Relasi?</h2>
+      <p><strong>Relasi</strong> dari himpunan A ke himpunan B adalah aturan yang menghubungkan/memasangkan anggota himpunan A dengan anggota himpunan B.</p>
+      <div class="callout">
+        Contoh: Andi suka Matematika &amp; Olahraga, Budi suka Seni, Citra suka Matematika. Relasi ini bisa kita sebut relasi "<strong>menyukai mata pelajaran</strong>" dari himpunan siswa ke himpunan mapel.
+      </div>
+
+      <h3>Cara Menyatakan Relasi</h3>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="t1">① Diagram Panah</button>
+        <button class="tab-btn" data-tab="t2">② Pasangan Berurutan</button>
+        <button class="tab-btn" data-tab="t3">③ Diagram Cartesius</button>
+      </div>
+
+      <div class="tab-panel active" id="t1">
+        <p>Anggota domain dan kodomain digambar sebagai titik dalam dua lingkaran (kurva tertutup), lalu dihubungkan dengan anak panah sesuai aturan relasinya.</p>
+        <svg viewBox="0 0 400 180" style="max-width:420px;background:white;border-radius:12px;border:1px solid #eee;">
+          <ellipse cx="100" cy="90" rx="70" ry="75" fill="none" stroke="#4ecdc4" stroke-width="2"/>
+          <ellipse cx="300" cy="90" rx="70" ry="75" fill="none" stroke="#ff6b9d" stroke-width="2"/>
+          <text x="100" y="25" text-anchor="middle" font-size="12" fill="#6c6b95">A (Siswa)</text>
+          <text x="300" y="25" text-anchor="middle" font-size="12" fill="#6c6b95">B (Mapel)</text>
+          <circle cx="100" cy="60" r="4" fill="#1c1b3d"/><text x="80" y="55" font-size="12">Andi</text>
+          <circle cx="100" cy="100" r="4" fill="#1c1b3d"/><text x="80" y="120" font-size="12">Budi</text>
+          <circle cx="100" cy="140" r="4" fill="#1c1b3d"/><text x="75" y="150" font-size="12">Citra</text>
+          <circle cx="300" cy="55" r="4" fill="#1c1b3d"/><text x="315" y="58" font-size="12">Matematika</text>
+          <circle cx="300" cy="100" r="4" fill="#1c1b3d"/><text x="315" y="103" font-size="12">Olahraga</text>
+          <circle cx="300" cy="140" r="4" fill="#1c1b3d"/><text x="315" y="143" font-size="12">Seni</text>
+          <line x1="104" y1="60" x2="296" y2="55" stroke="#2e9c94" stroke-width="1.5" marker-end="url(#ah)"/>
+          <line x1="104" y1="60" x2="296" y2="100" stroke="#2e9c94" stroke-width="1.5" marker-end="url(#ah)"/>
+          <line x1="104" y1="140" x2="296" y2="55" stroke="#2e9c94" stroke-width="1.5" marker-end="url(#ah)"/>
+          <line x1="104" y1="100" x2="296" y2="140" stroke="#2e9c94" stroke-width="1.5" marker-end="url(#ah)"/>
+          <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2e9c94"/></marker></defs>
+        </svg>
+      </div>
+
+      <div class="tab-panel" id="t2">
+        <p>Relasi ditulis sebagai himpunan pasangan terurut (a, b), artinya a berelasi dengan b:</p>
+        <div class="callout">{(Andi, Matematika), (Andi, Olahraga), (Citra, Matematika), (Budi, Seni)}</div>
+      </div>
+
+      <div class="tab-panel" id="t3">
+        <p>Anggota domain diletakkan pada sumbu mendatar dan anggota kodomain pada sumbu tegak. Setiap pasangan digambar sebagai satu titik/noktah.</p>
+        <svg viewBox="0 0 300 220" style="max-width:320px;background:white;border-radius:12px;border:1px solid #eee;">
+          <line x1="50" y1="10" x2="50" y2="190" stroke="#999"/>
+          <line x1="50" y1="190" x2="280" y2="190" stroke="#999"/>
+          <text x="20" y="45" font-size="11">Seni</text>
+          <text x="20" y="105" font-size="11">Olahraga</text>
+          <text x="5" y="165" font-size="11">Matematika</text>
+          <text x="90" y="205" font-size="11">Andi</text>
+          <text x="150" y="205" font-size="11">Budi</text>
+          <text x="210" y="205" font-size="11">Citra</text>
+          <circle cx="90" cy="160" r="5" fill="#ff6b9d"/>
+          <circle cx="90" cy="100" r="5" fill="#ff6b9d"/>
+          <circle cx="150" cy="40" r="5" fill="#ff6b9d"/>
+          <circle cx="210" cy="160" r="5" fill="#ff6b9d"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Fungsi -->
+    <section class="section-block">
+      <h2><span class="num">Bagian 2</span>Apa itu Fungsi (Pemetaan)?</h2>
+      <p><strong>Fungsi</strong> adalah relasi khusus dari himpunan A ke himpunan B yang memenuhi dua syarat sekaligus:</p>
+      <div class="grid-2">
+        <div class="def-card">
+          <h4>✅ Syarat 1</h4>
+          <p>Setiap anggota A (domain) <strong>harus</strong> memiliki pasangan di B.</p>
+        </div>
+        <div class="def-card">
+          <h4>✅ Syarat 2</h4>
+          <p>Setiap anggota A hanya boleh memiliki <strong>tepat satu</strong> pasangan di B (tidak boleh bercabang dua).</p>
+        </div>
+      </div>
+      <div class="callout pink">
+        🔑 Trik cepat: lihat dari setiap titik di domain, kalau ada anak panah yang keluar <strong>lebih dari satu</strong> atau ada titik domain yang <strong>tidak punya panah sama sekali</strong> → itu BUKAN fungsi, hanya relasi biasa.
+      </div>
+      <p>Coba praktik langsung membedakan fungsi dan bukan fungsi di halaman <a href="diagram.html" style="color:var(--portal-dark);font-weight:600;">Diagram Panah Interaktif →</a></p>
+    </section>
+
+    <!-- 3. Domain Kodomain Range -->
+    <section class="section-block">
+      <h2><span class="num">Bagian 3</span>Domain, Kodomain, dan Range</h2>
+      <table class="rf-table">
+        <thead><tr><th>Istilah</th><th>Arti</th><th>Contoh (dari relasi mapel di atas)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Domain</strong></td><td>Himpunan asal / semua input</td><td>{Andi, Budi, Citra}</td></tr>
+          <tr><td><strong>Kodomain</strong></td><td>Himpunan kawan / semua kemungkinan output</td><td>{Matematika, Olahraga, Seni}</td></tr>
+          <tr><td><strong>Range</strong></td><td>Anggota kodomain yang benar-benar terpakai (hasil pemetaan)</td><td>{Matematika, Olahraga, Seni} — semua terpakai</td></tr>
+        </tbody>
+      </table>
+      <p>Ingin lihat animasinya? Kunjungi halaman <a href="animasi.html" style="color:var(--portal-dark);font-weight:600;">Domain Kodomain Range →</a></p>
+
+      <div class="callout amber">
+        📐 <strong>Banyak pemetaan yang mungkin:</strong> jika n(A) = banyak anggota domain dan n(B) = banyak anggota kodomain, maka banyak fungsi/pemetaan yang mungkin dari A ke B adalah <strong>n(B)<sup>n(A)</sup></strong>.
+        <br>Contoh: n(A) = 2, n(B) = 3 → banyak pemetaan = 3² = 9 cara.
+      </div>
+    </section>
+
+    <!-- 4. Notasi Fungsi -->
+    <section class="section-block">
+      <h2><span class="num">Bagian 4</span>Notasi dan Nilai Fungsi</h2>
+      <p>Fungsi biasa ditulis dengan notasi <strong>f(x) = ...</strong>, dibaca "f dari x". Untuk mencari nilai fungsi, tinggal ganti setiap x dengan angka yang diminta.</p>
+      <div class="callout">
+        <strong>Contoh:</strong> Diketahui f(x) = 2x + 3. Tentukan nilai f(4)!<br>
+        f(4) = 2(4) + 3 = 8 + 3 = <strong>11</strong>
+      </div>
+      <div class="callout pink">
+        <strong>Contoh soal cerita:</strong> Ongkos ojek online dirumuskan f(x) = 2.000x + 5.000, dengan x = jarak dalam km. Berapa ongkos untuk jarak 6 km?<br>
+        f(6) = 2.000(6) + 5.000 = 12.000 + 5.000 = <strong>Rp17.000</strong>
+      </div>
+    </section>
+
+    <!-- 5. Grafik -->
+    <section class="section-block">
+      <h2><span class="num">Bagian 5</span>Grafik Fungsi</h2>
+      <p>Setiap pasangan (x, f(x)) bisa digambar sebagai titik pada bidang koordinat Cartesius. Kalau titik-titik itu dihubungkan, terbentuklah <strong>grafik fungsi</strong>.</p>
+      <p>Untuk fungsi linear f(x) = ax + b, grafiknya selalu berupa <strong>garis lurus</strong>. Yuk coba buat grafikmu sendiri di halaman <a href="grafik.html" style="color:var(--portal-dark);font-weight:600;">Grafik Fungsi Interaktif →</a></p>
+    </section>
+
+    <div class="callout" style="text-align:center;">
+      ✅ Sudah paham semua bagian di atas? Lanjut coba praktik di halaman Diagram Panah, Animasi, dan Grafik sebelum mengerjakan Latihan Soal ya!
+    </div>
+
+  </main>
+
+  <section class="navigation-section">
+    <a href="petakonsep.html" class="prev-button">← Peta Konsep</a>
+    <a href="diagram.html" class="next-button">Lanjut ke Diagram Panah →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    rfMarkDone('materi');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

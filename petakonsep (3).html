@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Konsep — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .concept-map { background:white; border-radius:16px; padding:20px; overflow-x:auto; }
+    .cnode rect { transition: transform .15s ease, filter .15s ease; cursor:pointer; }
+    .cnode:hover rect { filter: brightness(1.08); }
+    .cnode text { font-family:'Plus Jakarta Sans',sans-serif; pointer-events:none; }
+    .clink { stroke:#c9c5ea; stroke-width:2; fill:none; }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">02 / Peta Konsep</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">🧠 Gambaran besar</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Peta Konsep</h1>
+      <p>Lihat bagaimana semua istilah dalam bab ini saling terhubung sebelum masuk ke detail materi. Klik tiap kotak untuk penjelasan singkat.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="concept-map">
+        <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:640px;">
+          <path class="clink" d="M450,60 C450,90 450,90 450,110"/>
+          <path class="clink" d="M450,160 C300,190 300,190 260,220"/>
+          <path class="clink" d="M450,160 C600,190 600,190 640,220"/>
+          <path class="clink" d="M260,270 C260,300 260,300 260,320"/>
+          <path class="clink" d="M640,270 C640,300 500,330 420,360"/>
+          <path class="clink" d="M640,270 C640,300 640,300 640,320"/>
+          <path class="clink" d="M640,370 C640,400 640,400 640,420"/>
+          <path class="clink" d="M420,410 C420,430 420,430 420,450"/>
+          <path class="clink" d="M640,470 C640,490 550,500 480,470"/>
+
+          <g class="cnode" onclick="rfExplain('relasi')">
+            <rect x="370" y="110" width="160" height="50" rx="14" fill="#4ecdc4"/>
+            <text x="450" y="140" text-anchor="middle" fill="#06231f" font-weight="700" font-size="16">RELASI</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('cara')">
+            <rect x="160" y="220" width="200" height="50" rx="14" fill="#efebfa"/>
+            <text x="260" y="250" text-anchor="middle" fill="#1c1b3d" font-weight="600" font-size="14">Cara Menyatakan Relasi</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('fungsi')">
+            <rect x="550" y="220" width="180" height="50" rx="14" fill="#ffb84c"/>
+            <text x="640" y="250" text-anchor="middle" fill="#3a2400" font-weight="700" font-size="16">FUNGSI</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('diagram')">
+            <rect x="150" y="320" width="220" height="46" rx="12" fill="white" stroke="#c9c5ea"/>
+            <text x="260" y="349" text-anchor="middle" fill="#1c1b3d" font-size="13">Panah · Pasangan Berurutan · Cartesius</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('syarat')">
+            <rect x="320" y="360" width="200" height="46" rx="12" fill="white" stroke="#c9c5ea"/>
+            <text x="420" y="389" text-anchor="middle" fill="#1c1b3d" font-size="13">Syarat Suatu Fungsi</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('domain')">
+            <rect x="550" y="320" width="180" height="50" rx="14" fill="#ff6b9d"/>
+            <text x="640" y="350" text-anchor="middle" fill="white" font-weight="700" font-size="14">Domain · Kodomain · Range</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('notasi')">
+            <rect x="550" y="420" width="180" height="50" rx="14" fill="#8b7bff"/>
+            <text x="640" y="450" text-anchor="middle" fill="white" font-weight="700" font-size="14">Notasi Fungsi f(x)</text>
+          </g>
+
+          <g class="cnode" onclick="rfExplain('grafik')">
+            <rect x="320" y="450" width="200" height="46" rx="12" fill="white" stroke="#c9c5ea"/>
+            <text x="420" y="479" text-anchor="middle" fill="#1c1b3d" font-size="13">Grafik Fungsi Cartesius</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="explainBox" class="callout amber" style="margin-top:20px;">
+        👆 Klik salah satu kotak pada peta untuk melihat penjelasan singkatnya di sini.
+      </div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="tujuan.html" class="prev-button">← Tujuan Pembelajaran</a>
+    <a href="materi.html" class="next-button">Lanjut ke Materi →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    rfMarkDone('petakonsep');
+    const EXPLAIN = {
+      relasi: "Relasi adalah aturan yang memasangkan anggota himpunan A (domain) dengan anggota himpunan B (kodomain).",
+      cara: "Relasi bisa ditulis dengan 3 cara: diagram panah, himpunan pasangan berurutan {(a,b), ...}, atau titik-titik pada diagram Cartesius.",
+      fungsi: "Fungsi (pemetaan) adalah relasi khusus: setiap anggota domain dipasangkan dengan TEPAT SATU anggota kodomain.",
+      syarat: "Syarat fungsi: (1) semua anggota domain harus punya pasangan, (2) setiap anggota domain hanya boleh punya satu pasangan di kodomain.",
+      domain: "Domain = himpunan asal (input). Kodomain = himpunan kawan (semua kemungkinan output). Range = anggota kodomain yang benar-benar punya pasangan (hasil sebenarnya).",
+      notasi: "Fungsi ditulis f(x) = ... , dibaca 'f dari x'. Nilai fungsi dihitung dengan mengganti x dengan angka yang diminta.",
+      grafik: "Setiap pasangan (x, f(x)) digambarkan sebagai titik pada bidang koordinat, lalu titik-titik itu bisa dihubungkan membentuk grafik fungsi."
+    };
+    function rfExplain(key) {
+      document.getElementById('explainBox').textContent = "💡 " + EXPLAIN[key];
+    }
+  </script>
+</body>
+</html>

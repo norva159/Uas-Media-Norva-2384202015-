@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Kodomain Range — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .range-pulse { animation: rangePulse 1.6s ease-in-out infinite; }
+    @keyframes rangePulse { 0%,100%{ r:8; } 50%{ r:11; } }
+    .legend { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0; font-size:0.9rem; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .legend i { width:14px; height:14px; border-radius:4px; display:inline-block; }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">05 / Domain Kodomain Range</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">🎬 Animasi konsep</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Domain, Kodomain &amp; Range</h1>
+      <p>Pilih salah satu contoh fungsi, lalu perhatikan bagian mana yang disebut domain, kodomain, dan range.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="tab-bar" id="exampleBar">
+        <button class="tab-btn active" data-ex="0">🍕 Contoh 1: Makanan Favorit</button>
+        <button class="tab-btn" data-ex="1">🔢 Contoh 2: f(x) = x²</button>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-svg-box">
+          <svg viewBox="0 0 420 320" width="420" height="320" id="anSvg">
+            <defs>
+              <marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2e9c94"/></marker>
+            </defs>
+            <ellipse cx="110" cy="160" rx="85" ry="140" fill="none" stroke="#4ecdc4" stroke-width="2"/>
+            <ellipse cx="310" cy="160" rx="85" ry="140" fill="none" stroke="#ff6b9d" stroke-width="2"/>
+            <text x="110" y="30" text-anchor="middle" font-size="12" fill="#6c6b95" font-family="JetBrains Mono, monospace">DOMAIN</text>
+            <text x="310" y="30" text-anchor="middle" font-size="12" fill="#6c6b95" font-family="JetBrains Mono, monospace">KODOMAIN</text>
+            <g id="anArrows"></g>
+            <g id="anNodes"></g>
+          </svg>
+        </div>
+        <div class="diagram-controls">
+          <div class="legend">
+            <span><i style="background:#4ecdc4"></i> Domain</span>
+            <span><i style="background:#ddd"></i> Kodomain (tak terpakai)</span>
+            <span><i style="background:#ffb84c"></i> Range (terpakai)</span>
+          </div>
+          <div id="anDesc" class="callout">Memuat contoh…</div>
+          <button class="btn btn-primary" id="anDoneBtn" type="button">✓ Saya Sudah Paham</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="diagram.html" class="prev-button">← Diagram Panah</a>
+    <a href="grafik.html" class="next-button">Lanjut ke Grafik →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const examples = [
+      {
+        domain: [{id:'d1',label:'Ayu',y:90},{id:'d2',label:'Bima',y:160},{id:'d3',label:'Cika',y:230}],
+        kodomain: [{id:'k1',label:'Nasi Goreng',y:70},{id:'k2',label:'Bakso',y:135},{id:'k3',label:'Sate',y:200},{id:'k4',label:'Mie Ayam',y:260}],
+        pairs: [['d1','k1'],['d2','k2'],['d3','k1']],
+        desc: "Domain = {Ayu, Bima, Cika}. Kodomain = {Nasi Goreng, Bakso, Sate, Mie Ayam}. Range = {Nasi Goreng, Bakso} — hanya makanan yang benar-benar dipilih. Sate & Mie Ayam ada di kodomain tapi TIDAK ada di range karena tak ada yang memilihnya."
+      },
+      {
+        domain: [{id:'d1',label:'-2',y:90},{id:'d2',label:'-1',y:140},{id:'d3',label:'1',y:190},{id:'d4',label:'2',y:240}],
+        kodomain: [{id:'k1',label:'0',y:80},{id:'k2',label:'1',y:130},{id:'k3',label:'4',y:190},{id:'k4',label:'9',y:250}],
+        pairs: [['d1','k3'],['d2','k2'],['d3','k2'],['d4','k3']],
+        desc: "Untuk f(x) = x², Domain = {-2,-1,1,2}. Kodomain (kemungkinan hasil yang ditampilkan) = {0,1,4,9}. Range = {1, 4} — hasil yang benar-benar muncul karena (-2)²=4, (-1)²=1, (1)²=1, (2)²=4. Angka 0 dan 9 ada di kodomain tapi tidak pernah dihasilkan, jadi bukan range."
+      }
+    ];
+
+    function renderExample(idx) {
+      const ex = examples[idx];
+      const nodes = document.getElementById('anNodes');
+      const arrows = document.getElementById('anArrows');
+      nodes.innerHTML = ''; arrows.innerHTML = '';
+
+      const rangeIds = new Set(ex.pairs.map(p => p[1]));
+
+      ex.domain.forEach(n => {
+        nodes.innerHTML += `<circle cx="110" cy="${n.y}" r="8" fill="#4ecdc4" stroke="white" stroke-width="1.5"/>
+          <text x="70" y="${n.y+4}" text-anchor="end" font-size="12" font-family="Plus Jakarta Sans">${n.label}</text>`;
+      });
+      ex.kodomain.forEach(n => {
+        const inRange = rangeIds.has(n.id);
+        nodes.innerHTML += `<circle class="${inRange ? 'range-pulse' : ''}" cx="310" cy="${n.y}" r="8" fill="${inRange ? '#ffb84c' : '#ddd'}" stroke="white" stroke-width="1.5"/>
+          <text x="330" y="${n.y+4}" font-size="12" font-family="Plus Jakarta Sans">${n.label}</text>`;
+      });
+      ex.pairs.forEach(([from,to]) => {
+        const f = ex.domain.find(n=>n.id===from), t = ex.kodomain.find(n=>n.id===to);
+        arrows.innerHTML += `<line x1="118" y1="${f.y}" x2="300" y2="${t.y}" stroke="#2e9c94" stroke-width="2" marker-end="url(#ah2)" opacity="0.85"/>`;
+      });
+      document.getElementById('anDesc').textContent = "💡 " + ex.desc;
+    }
+
+    document.querySelectorAll('#exampleBar .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exampleBar .tab-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        renderExample(parseInt(btn.dataset.ex));
+      });
+    });
+
+    document.getElementById('anDoneBtn').addEventListener('click', () => {
+      rfMarkDone('animasi');
+      rfToast('Sip! Progres tersimpan ✨');
+    });
+
+    renderExample(0);
+  </script>
+</body>
+</html>

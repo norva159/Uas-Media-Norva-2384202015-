@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Belajar — RelFun Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="brand"><span class="dot"></span>RelFun Interactive</a>
+    <span class="crumb">Progress Belajar</span>
+    <a href="index.html" class="back-link">← Menu Utama</a>
+  </nav>
+
+  <header class="hero" style="padding:70px 24px 50px;">
+    <div class="hero-content">
+      <span class="eyebrow">📊 Riwayatmu</span>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Progress Belajar</h1>
+      <p>Pantau bagian mana yang sudah kamu selesaikan dan mana yang masih perlu dikunjungi.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-block">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 160 160" width="160" height="160">
+          <circle cx="80" cy="80" r="64" fill="none" stroke="#efebfa" stroke-width="16"/>
+          <circle id="donutRing" cx="80" cy="80" r="64" fill="none" stroke="#2e9c94" stroke-width="16" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+          <text x="80" y="88" text-anchor="middle" font-family="Fredoka" font-size="28" fill="#1c1b3d" id="donutText">0%</text>
+        </svg>
+        <div>
+          <h2 class="mt-0">Progres Keseluruhan</h2>
+          <p class="muted" id="progressSummary">Memuat…</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:34px;">Rincian per Bagian</h2>
+      <div class="progress-list" id="progressList"></div>
+
+      <div id="latihanSummary" class="callout" style="margin-top:20px;"></div>
+    </section>
+  </main>
+
+  <section class="navigation-section">
+    <a href="leaderboard.html" class="prev-button">← Leaderboard</a>
+    <a href="profil.html" class="next-button">Lihat Profil →</a>
+  </section>
+
+  <footer><p>© 2026 RelFun Interactive</p><p class="credit">Dibuat oleh <a href="profil.html">Norva Khoirunisya</a> · NPM 2384202015 · Pendidikan Matematika UMKO</p></footer>
+
+  <script src="app.js"></script>
+  <script>
+    const state = rfLoadState();
+    const { pct } = rfComputeLevel(state);
+    const CIRC = 2 * Math.PI * 64;
+    const ring = document.getElementById('donutRing');
+    ring.setAttribute('stroke-dasharray', CIRC);
+    ring.setAttribute('stroke-dashoffset', CIRC - (pct/100)*CIRC);
+    document.getElementById('donutText').textContent = pct + '%';
+
+    const doneCount = RF_SECTIONS.filter(s => state.sections[s.key]).length;
+    document.getElementById('progressSummary').textContent =
+      `${doneCount} dari ${RF_SECTIONS.length} bagian telah diselesaikan. Total poin: ${state.points}.`;
+
+    document.getElementById('progressList').innerHTML = RF_SECTIONS.map(s => {
+      const done = !!state.sections[s.key];
+      return `
+        <a href="${s.href}" style="text-decoration:none;color:inherit;">
+        <div class="progress-item">
+          <span>${done ? '✅' : s.icon}</span>
+          <div>
+            <div style="margin-bottom:4px;font-weight:600;color:var(--text-dark);">${s.label}</div>
+            <div class="track"><div class="fill" style="width:${done ? 100 : 0}%"></div></div>
+          </div>
+          <span class="muted" style="font-size:0.85rem;">${done ? 'Selesai' : 'Belum'}</span>
+        </div>
+        </a>`;
+    }).join('');
+
+    document.getElementById('latihanSummary').textContent = state.latihan.done
+      ? `📝 Skor Latihan Soal terakhirmu: ${state.latihan.score} / 100.`
+      : `📝 Kamu belum mengerjakan Latihan Soal. Yuk coba sekarang!`;
+  </script>
+</body>
+</html>
